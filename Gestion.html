@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-[#F5F5DC]">
+    <header>
+        <aside id="default-sidebar"
+            class="fixed bg-[#162D24ff] top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0  text-bone flex flex-col"
+            aria-label="Sidebar">
+            <div class="px-6 pb-6 pt-8">
+                <a href="index.html" class="">
+                    <img src="./asset/img/logo.png" alt="logo de platform">
+                </a>
+            </div>
+
+            <nav class="px-3 flex-1 ">
+                <ul class="space-y-1 font-medium">
+                    <li>
+                        <a href="/" aria-current="page"
+                            class="flex items-center gap-3 px-3 py-2.5 text-[#569C36ff] rounded-lg bg-forest-hi">
+                            <svg width="32px" height="32px" viewBox="0 0 24 24" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                fill="#569C36ff" stroke="#569C36ff" color="rgb(86, 156, 54)">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                    <title>Dashboard</title>
+                                    <g id="Dashboard" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect id="Container" x="0" y="0" width="24" height="24"> </rect>
+                                        <rect id="shape-1" stroke="#569C36ff" stroke-width="2" stroke-linecap="round"
+                                            x="4" y="4" width="16" height="16" rx="2"> </rect>
+                                        <line x1="4" y1="9" x2="20" y2="9" id="shape-2" stroke="#569C36ff"
+                                            stroke-width="2" stroke-linecap="round"> </line>
+                                        <line x1="9" y1="10" x2="9" y2="20" id="shape-3" stroke="#569C36ff"
+                                            stroke-width="2" stroke-linecap="round"> </line>
+                                    </g>
+                                </g>
+                            </svg>
+                            <span class="ms-3">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./Météo.html"
+                            class="flex items-center px-2 py-1.5 text-[#569C36ff] rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                            <svg width="36px" height="36px" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg"
+                                fill="#569C36ff">
+                                <path
+                                    d="
+    M44.767 553.18c-11.322 1.702-20.015 11.483-20.015 23.278 0 12.993 10.549 23.542 23.542 23.542h58.041c15.204 0 27.547-12.344 27.547-27.547 0-15.204-12.343-27.548-27.547-27.548-.755 0-1.503.031-2.243.09-4.206-11.858-15.527-20.363-28.821-20.363-16.194 0-29.463 12.617-30.504 28.548Zm5.32 11.874a6 6 0 0 0 6.848-6.88 18.657 18.657 0 0 1-.236-2.97c0-10.251 8.321-18.572 18.572-18.572 9.42 0 17.214 7.026 18.412 16.121a6 6 0 0 0 7.816 4.919 15.498 15.498 0 0 1 4.836-.767c8.581 0 15.547 6.967 15.547 15.548 0 8.58-6.966 15.547-15.547 15.547H48.294c-6.37 0-11.542-5.172-11.542-11.542s5.172-11.542 11.542-11.542c.609 0 1.208.047 1.793.138Zm109.712.934-8.676-8.677a6.005 6.005 0 0 0-8.486 0 6.005 6.005 0 0 0 0 8.486l8.677 8.676a6.002 6.002 0 0 0 8.485 0 6.002 6.002 0 0 0 0-8.485Zm-54.533-41.591c2.821-3.704 7.277-6.099 12.288-6.099 8.52 0 15.436 6.917 15.436 15.436 0 3.232-.994 6.233-2.696 8.713a6.003 6.003 0 0 0 1.553 8.342 6.003 6.003 0 0 0 8.342-1.553 27.303 27.303 0 0 0 4.801-15.502c0-15.142-12.293-27.436-27.436-27.436-8.902 0-16.821 4.247-21.834 10.827a6.003 6.003 0 0 0 1.137 8.409 6.004 6.004 0 0 0 8.409-1.137Zm52.463 14.023H170c3.311 0 6-2.688 6-6 0-3.311-2.689-6-6-6h-12.271c-3.311 0-6 2.689-6 6 0 3.312 2.689 6 6 6Zm-65.812-36.177-8.677-8.677a6.004 6.004 0 0 0-8.485 0 6.005 6.005 0 0 0 0 8.486l8.677 8.676a6.002 6.002 0 0 0 8.485 0 6.002 6.002 0 0 0 0-8.485Zm57.441 6.568 8.677-8.677a6.002 6.002 0 0 0 0-8.485 6.002 6.002 0 0 0-8.485 0l-8.677 8.676a6.005 6.005 0 0 0 0 8.486 6.004 6.004 0 0 0 8.485 0Zm-28.003-15.089v-12.27c0-3.312-2.688-6-6-6-3.311 0-6 2.688-6 6v12.27c0 3.312 2.689 6 6 6 3.312 0 6-2.688 6-6Z"
+                                    transform="translate(0 -424)" />
+                            </svg>
+                            <span class="flex-1 ms-3 whitespace-nowrap text-text pl-4">Météo</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./Gestion.html"
+                            class="flex items-center px-2 py-1.5 text-[#569C36ff] rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                            <svg width="32px" height="32px" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" stroke="#569C36ff" color="rgb(86, 156, 54)">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                    <path
+                                        d="M8 5.00005C7.01165 5.00082 6.49359 5.01338 6.09202 5.21799C5.71569 5.40973 5.40973 5.71569 5.21799 6.09202C5 6.51984 5 7.07989 5 8.2V17.8C5 18.9201 5 19.4802 5.21799 19.908C5.40973 20.2843 5.71569 20.5903 6.09202 20.782C6.51984 21 7.07989 21 8.2 21H15.8C16.9201 21 17.4802 21 17.908 20.782C18.2843 20.5903 18.5903 20.2843 18.782 19.908C19 19.4802 19 18.9201 19 17.8V8.2C19 7.07989 19 6.51984 18.782 6.09202C18.5903 5.71569 18.2843 5.40973 17.908 5.21799C17.5064 5.01338 16.9884 5.00082 16 5.00005M8 5.00005V7H16V5.00005M8 5.00005V4.70711C8 4.25435 8.17986 3.82014 8.5 3.5C8.82014 3.17986 9.25435 3 9.70711 3H14.2929C14.7456 3 15.1799 3.17986 15.5 3.5C15.8201 3.82014 16 4.25435 16 4.70711V5.00005"
+                                        stroke="#569C36ff" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                </g>
+                            </svg>
+                            <span class="flex-1 ms-3 whitespace-nowrap text-text pl-4">Gestion Stock</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </aside>
+        <button></button>
+    </header>
+</body>
+
+</html>
