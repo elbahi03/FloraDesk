@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="./js/main_gestion.js"></script>
 </head>
 
 <body class="bg-[#F5F5DC]">
-    <header>
-        <aside id="default-sidebar"
-            class="fixed bg-[#162D24ff] top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0  text-bone flex flex-col"
+    <header class="flex">
+        <aside id="default-sidebar" class="fixed bg-[#162D24ff] top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0"
             aria-label="Sidebar">
             <div class="px-6 pb-6 pt-8">
                 <a href="index.html" class="">
@@ -81,7 +81,11 @@
                 </ul>
             </nav>
         </aside>
-        <button></button>
+        <button id="close-header" class="sm:hidden fixed z-40 top-5 left-5 ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none">
+                <path d="M7 7L17 17M7 17L17 7" stroke="#569C36" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+        </button>
     </header>
 </body>
 
