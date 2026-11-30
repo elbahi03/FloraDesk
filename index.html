@@ -11,7 +11,8 @@
 
 <body class="bg-[#F5F5DC]">
     <header class="flex">
-        <aside id="default-sidebar" class="fixed bg-[#162D24ff] top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0"
+        <aside id="default-sidebar"
+            class="fixed bg-[#162D24ff] top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0"
             aria-label="Sidebar">
             <div class="px-6 pb-6 pt-8">
                 <a href="index.html" class="">
@@ -87,6 +88,50 @@
             </svg>
         </button>
     </header>
+    <section class=" flex flex-col ml-64 p-5">
+        <div class="w-full mb-[30px] pb-[15px] border-b border-[#162D24ff] my-4">
+            <h1 class="text-[#569C36ff] font-bold text-[40px]">Tableau de bord :</h1>
+            <div></div>
+        </div>
+        <div class="flex justify-between gap-5 m-auto pb-10">
+            <div class="flex flex-col  justify-center px-5 bg-[#162D24ff] w-60 h-30 rounded-lg">
+                <h3 class="text-[#569C36ff] text-[20px]">Total de références :</h3>
+                <p class="text-[#569C36ff] text-[20px]"><span class="text-[#F5F5DC] text-[30px]" id="total_ref">60</span> références
+                </p>
+            </div>
+            <div class="flex flex-col  justify-center px-5 bg-[#162D24ff] w-60 h-30 rounded-lg">
+                <h3 class="text-[#569C36ff] text-[20px]">Quantité globale :</h3>
+                <p class="text-[#569C36ff] text-[20px]"><span class="text-[#F5F5DC] text-[30px]" id="qte_global" >60</span> unités</p>
+            </div>
+            <div class="flex flex-col  justify-center px-5 bg-[#162D24ff] w-60 h-30 rounded-lg">
+                <h3 class="text-[#569C36ff] text-[20px]">Totale de l'inventaire :</h3>
+                <p class="text-[#569C36ff] text-[20px]"><span class="text-[#F5F5DC] text-[30px]" id="total_inv">60</span> DH</p>
+            </div>
+            <div class="flex flex-col  justify-center px-5 bg-[#162D24ff] w-60 h-30 rounded-lg">
+                <h3 class="text-[#569C36ff] text-[20px]">En stock critique :</h3>
+                <p class="text-[#569C36ff] text-[20px]"><span class="text-[#d21e1e] text-[30px]" id="critique">60</span> plantes</p>
+            </div>
+        </div>
+        <div class="flex justify-between mx-30 bg-[#dd3333] p-4 rounded-lg mb-5">
+            <p class="text-[#F5F5DC]">On a <span id="nbrr_critique">60</span> plannet en stock critique</p>
+            <a href="./Gestion.html" class="text-[#F5F5DC] flex gap-2"><svg width="20px" height="20px" viewBox="-0.5 0 25 25"
+                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10.56 8.42L13.62 11.29C13.94 11.58 14.12 11.99 14.12 12.42C14.12 12.85 13.94 13.26 13.62 13.55L10.56 16.42"
+                        stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <path
+                        d="M17 3.42H7C4.79 3.42 3 5.21 3 7.42V17.42C3 19.63 4.79 21.42 7 21.42H17C19.21 21.42 21 19.63 21 17.42V7.42C21 5.21 19.21 3.42 17 3.42Z"
+                        stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>voir page de gestion stock</a>
+        </div>
+        <div class="px-10">
+            <h2 class="text-[#569C36ff] text-[20px] font-bold ">Dernier produits :</h2>
+            <div id="last_cart" class="flex justify-center items-center justify-between gap-3 my-4">
+            </div>
+            <div><a href="./Gestion.html">Verifier dans page Gestion stock.</a></div>
+        </div>
+    </section>
 </body>
 
 </html>

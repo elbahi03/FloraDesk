@@ -15,3 +15,26 @@ export function close_btn(){
         }
     })
 }
+
+export function last_cart(parent, theLast){
+    for(let last of theLast){
+        const cart = document.createElement("div");
+        const img = document.createElement("img");
+        const h3 = document.createElement("h3");
+        const p_prix = document.createElement('p');
+
+        cart.className = "flex flex-col w-60 h-60 rounded-lg bg-[#162D24ff]  items-center";
+        img.src = last.image;
+        img.alt = last.name + " : " + last.scientificName;
+        img.className = "w-full h-[75%] object-cover rounded-lg";
+        h3.className = "text-[#569C36ff] text-[20px]";
+        h3.textContent = last.name ;
+        p_prix.textContent = last.price + " Dhm";
+        p_prix.className = "text-[#569C36ff] text-[20px]";
+
+        cart.appendChild(img);
+        cart.appendChild(h3);
+        cart.appendChild(p_prix);
+        parent.appendChild(cart);
+    }
+}
