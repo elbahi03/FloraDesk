@@ -18,11 +18,14 @@ export async function chercherMeteo(pay) {
     }
     catch (error) {
         console.log(error.message)
+        return {
+            ville : "ville Introvable"
+        }
     }
 }
 
 // test :
-const dataa = await chercherMeteo("Bir jdid");
+const dataa = await chercherMeteo("BIRJDID");
 console.log(dataa);
 
 // function de consiel : 

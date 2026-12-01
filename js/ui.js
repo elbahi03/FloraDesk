@@ -61,3 +61,23 @@ export  function meteo(parent, func, meteo){
     parent.appendChild(li_pree);
 
 }
+
+// loading modal : 
+export function modal_loading(parent, src_img){
+    const modal = document.createElement("dialog");
+    const img = document.createElement("img");
+    const p = document.createElement("p");
+    
+    
+    modal.className = "m-auto w-[50%] h-[50%] bg-withe flex flex-col items-center justify-center";
+    img.src = src_img;
+    img.alt = "logo sad";
+    img.className = "w-[50%] h-[50%]"
+
+    p.textContent = "cette ville est Introvable , tu peux recherche encore."
+
+    modal.appendChild(img);
+    modal.appendChild(p);
+    parent.appendChild(modal);
+    modal.showModal()
+}
