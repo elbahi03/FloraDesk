@@ -38,3 +38,26 @@ export function last_cart(parent, theLast){
         parent.appendChild(cart);
     }
 }
+
+// function de consiel UI meteo :
+export  function meteo(parent, func, meteo){
+    const data = func(meteo)
+    console.log("ui",data);
+    parent.textContent = ""
+    const li_tem = document.createElement("p");
+    const li_vent = document.createElement("p");
+    const li_pree = document.createElement("p");
+
+    li_tem.textContent = data.temperature;
+    li_vent.textContent = data.vent;
+    li_pree.textContent = data.precipitation;
+
+    li_tem.className = "text-[#F5F5DC]";
+    li_vent.className = "text-[#F5F5DC]";
+    li_pree.className = "text-[#F5F5DC]";
+
+    parent.appendChild(li_tem);
+    parent.appendChild(li_vent);
+    parent.appendChild(li_pree);
+
+}
