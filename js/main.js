@@ -7,7 +7,7 @@ const total_inv = document.querySelector("#total_inv");
 const critique = document.querySelector("#critique"); 
 const nbrr_critique = document.querySelector("#nbrr_critique");
 const lastCart = document.querySelector("#last_cart");
-
+const attention = document.querySelector("#attention");
 
 close_btn();
 total_ref.textContent = await reference_total();
@@ -16,5 +16,11 @@ total_inv.textContent = await inv_total();
 critique.textContent = await nbr_critique();
 nbrr_critique.textContent = await nbr_critique();
 
+if (await nbr_critique() === 0 ){
+    attention.style.display = none ;
+}
+
 const lasts = await last()
 last_cart(lastCart, lasts);
+
+
