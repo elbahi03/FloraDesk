@@ -36,35 +36,41 @@ export function consiel(data){
 
     // temperature :
     console.log(data.temperature);
+    console.log(data.temperature >= 11 && data.temperature <= 17);
+    console.log(data.temperature >= 18 && data.temperature <= 25);
+    
+    
     
     if(data.temperature < 0 ){
         consiel.temperature = "Gel : Protéger immédiatement les plantes sensibles avec des voiles d'hivernage.";
-    }else if( data.temperature >= 1 && data.temperature <= 5 ){
+    }else if( data.temperature >= 1 && data.temperature <= 5.99 ){
         consiel.temperature = "Très froid : Réduire l'arrosage et protéger les jeunes plants.";
-    }else if( data.temperature >= 6 && data.temperature <= 10 ){
+    }else if( data.temperature >= 6 && data.temperature <= 10.99 ){
         consiel.temperature = "Froid : Surveiller les plantes tropicales et sensibles au froid.";
-    }else if( data.temperature >= 11 && data.temperature <= 17 ){
+    }else if( data.temperature >= 11 && data.temperature <= 17.99 ){
         consiel.temperature = "Frais : Surveiller les plantes tropicales et sensibles au froid.";
-    }else if( data.temperature >= 18 && data.temperature <= 25 ){
+    }else if( data.temperature >= 18 && data.temperature <= 25.99 ){
         consiel.temperature = "Idéal : Maintenir un arrosage normal selon les besoins des espèces.";
-    }else if( data.temperature >= 26 && data.temperature <= 29 ){
+    }else if( data.temperature >= 26 && data.temperature <= 29.99 ){
         consiel.temperature = "Chaud : Vérifier régulièrement l'humidité du sol.";
-    }else if( data.temperature >= 30 && data.temperature <= 34 ){
+    }else if( data.temperature >= 30 && data.temperature <= 34.99 ){
         consiel.temperature = "Forte chaleur : Augmenter la surveillance de l'arrosage et installer de l'ombrage si nécessaire.";
     }else if( data.temperature >= 35 ){
         consiel.temperature = "Chaleur extrême : Augmenter la surveillance de l'arrosage et installer de l'ombrage si nécessaire.";
     }
+    console.log("problem :", consiel.temperature);
+    
 
     // Vitesse du vent :
-    if( data.vent >= 0 && data.vent <= 10 ){
+    if( data.vent >= 0 && data.vent <= 10.99 ){
         consiel.vent = "Vent faible : Conditions favorables pour les plantes extérieures.";
-    }else if( data.vent >= 11 && data.vent <= 20 ){
+    }else if( data.vent >= 11 && data.vent <= 20.99 ){
         consiel.vent = "Vent léger : Vérifier l'humidité des pots exposés.";
-    }else if( data.vent >= 21 && data.vent <= 29 ){
+    }else if( data.vent >= 21 && data.vent <= 29.99 ){
         consiel.vent = "Vent modéré : Surveiller les jeunes plants et les plantes fragiles.";
-    }else if( data.vent >= 30 && data.vent <= 49 ){
+    }else if( data.vent >= 30 && data.vent <= 49.99 ){
         consiel.vent = "Vent assez fort : Installer des protections contre le vent et sécuriser les pots.";
-    }else if( data.vent >= 50 && data.vent <= 69 ){
+    }else if( data.vent >= 50 && data.vent <= 69.99 ){
         consiel.vent = "Vent fort : Déplacer les plantes fragiles dans un endroit abrité.";
     }else if( data.vent >= 70 ){
         consiel.vent = "Vent violent : DSécuriser les installations et protéger la pépinière.";
@@ -90,8 +96,8 @@ export function consiel(data){
     }
 
     console.log("hada fi conseil func :",consiel.precipitation);
+    console.log("api :",consiel );
     
-
     return consiel;
 
 }
