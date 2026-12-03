@@ -164,7 +164,7 @@ export async function getById(id) {
         try {
             const responce = await fetch('./data/plants.json');
             if (!responce.ok) throw new Error("erreur : on a problem de server", responce.status);
-            const data = responce.json();
+            const data = await responce.json();
             return data.plants.find((e) => e.id === id);
         } catch (erreur) {
             console.error(erreur);
@@ -200,10 +200,10 @@ export async function create_plant(data) {
         console.log(virifier.protocol);
 
         if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
-            data.image = "./asset/img/logo.png";
+            data.image = "";
         }
     } else {
-        data.image = "./asset/img/logo.png";
+        data.image = "";
     }
     console.log(typeof (data.quantity));
 
@@ -223,6 +223,7 @@ export async function create_plant(data) {
 
     if (planets.length !== 0) {
         id++
+        localStorage.setItem("id", JSON.stringify(id));
         data.id = `plt-${id}`;
         planets.push(data);
         console.log(data);
@@ -273,27 +274,27 @@ export async function modifier_plant(id, data) {
 
 
         if (data.image !== null) {
-        const virifier = new URL(data.image);
-        console.log(data.image);
+            const virifier = new URL(data.image);
+            console.log(data.image);
 
-        if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
-            data.image = "./asset/img/logo.png";
+            if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
+                data.image = "./asset/img/logo.png";
+            } else {
+                data.image = "./asset/img/logo.png";
+            }
         }
-    } else {
-        data.image = "./asset/img/logo.png";
-    }
 
         if (data.quantity === null) {
             throw new Error("votre quantity de planet est vide .");
         } else if (data.quantity < 0) {
             throw new Error("votre quantity est negative !!");
-        } else if (typeof (data.quantity) !== number) {
+        } else if (typeof (data.quantity) !== "number") {
             throw new Error("votre quantity est text !!");
         }
 
         if (data.price < 0) {
             throw new Error("votre price est negative !!");
-        } else if (typeof (data.quantity) !== number) {
+        } else if (typeof (data.quantity) !== "number") {
             throw new Error("votre price est text !!");
         }
         if (planets.length !== 0) {

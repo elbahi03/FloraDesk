@@ -105,7 +105,7 @@ export function carts(parent, data) {
         carte.dataset.id = element.id;
         carte.classList.add("cartee")
 
-        img.src = element.image;
+        img.src = element.image || "./asset/img/logo.png";
         img.alt = element.name + " : " + element.scientificName;
         img.className = "w-full h-[50%] objet-cover"
 
@@ -178,7 +178,7 @@ export function cart_ajouter(parent, element){
         carte.dataset.id = element.id;
         carte.classList.add("cartee");
 
-        img.src = element.image;
+        img.src = element.image || "./asset/img/logo.png";
         console.log("img scr : ",img.src);
         
         img.alt = element.name + " : " + element.scientificName;
@@ -225,7 +225,7 @@ export function cart_ajouter(parent, element){
         div_btn.appendChild(btn_suprimer)
         carte.appendChild(div_btn)
 
-        parent.appendChild(carte);
+        parent.append(carte);
 }
 
 // validation de suprimer :
