@@ -25,7 +25,7 @@ export async function chercherMeteo(pay) {
 }
 
 // test :
-const dataa = await chercherMeteo("BIRJDID");
+const dataa = await chercherMeteo("BIR JDID");
 console.log(dataa);
 
 // function de consiel : 

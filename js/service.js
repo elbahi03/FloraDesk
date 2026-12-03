@@ -195,12 +195,9 @@ export async function create_plant(data) {
         throw new Error("votre watering de planet est vide .");
     }
 
-    console.log("src img service ",data.image);
-    
-
-    if (data.image !== null) {
+    if (data.image.length !== 0) {
         const virifier = new URL(data.image);
-        console.log(data.image);
+        console.log(virifier.protocol);
 
         if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
             data.image = "./asset/img/logo.png";
