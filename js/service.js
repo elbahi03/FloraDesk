@@ -5,8 +5,11 @@ async function save_donnes() {
     try {
         const responce = await fetch('./data/plants.json');
         if (!responce.ok) throw new Error("on a erreur de serveur", responce.status);
-        const data = responce.json();
-        if (data.plants.length <= 0) throw new Error("data en serveur est vide");
+        const data = await responce.json();
+        console.log(data);
+
+        let data_data = data.plants
+        if (data_data.length <= 0) throw new Error("data en serveur est vide");
         for (const element of data.plants) {
             planets.push(element);
         }
@@ -14,7 +17,7 @@ async function save_donnes() {
         localStorage.setItem("plants", JSON.stringify(planets));
         localStorage.setItem("id", JSON.stringify(id));
     } catch (error) {
-        console.log(erreur);
+        console.error(error);
     }
 }
 
@@ -63,13 +66,13 @@ export async function reference_total() {
         // return data_planets.length ;
     }
 }
-
+// reduce : 
 // function de Quantité globale d'unités en stock :
 export async function nbr_qte() {
     if (planets.length !== 0) {
         let total = planets.reduce((count, planet) => {
             return count + planet.quantity;
-        })
+        }, 0);
         return total;
     } else {
         const response = await fetch('./data/plants.json');
@@ -77,7 +80,6 @@ export async function nbr_qte() {
         let total = data.plants.reduce((count, planet) => {
             return count + planet.quantity;
         }, 0)
-        console.log(total);
         return total;
     }
 }
@@ -103,7 +105,7 @@ export async function inv_total() {
 // function de nbr plannet en stock critique :
 export async function nbr_critique() {
     if (planets.length !== 0) {
-        const filtre = planets.filtre((e) => e.quantity <= 5);
+        const filtre = planets.filter((e) => e.quantity <= 5);
         return filtre.length
     } else {
         const response = await fetch('./data/plants.json');
@@ -193,33 +195,42 @@ export async function create_plant(data) {
         throw new Error("votre watering de planet est vide .");
     }
 
-    if (data.image.length === 0) {
-        throw new Error("votre image de planet est vide .");
-    } else {
-        const virifier = new URL(data.img);
-        if (virifier.protocol !== "http:" || virifier.protocol !== "https:") {
-            throw new Error("votre text est n'est pas lien .");
+    console.log("src img service ",data.image);
+    
+
+    if (data.image !== null) {
+        const virifier = new URL(data.image);
+        console.log(data.image);
+
+        if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
+            data.image = "./asset/img/logo.png";
         }
+    } else {
+        data.image = "./asset/img/logo.png";
     }
+    console.log(typeof (data.quantity));
 
     if (data.quantity === null) {
         throw new Error("votre quantity de planet est vide .");
     } else if (data.quantity < 0) {
         throw new Error("votre quantity est negative !!");
-    } else if (typeof (data.quantity) !== number) {
+    } else if (typeof (data.quantity) !== 'number') {
         throw new Error("votre quantity est text !!");
     }
 
     if (data.price < 0) {
         throw new Error("votre price est negative !!");
-    } else if (typeof (data.quantity) !== number) {
+    } else if (typeof (data.quantity) !== 'number') {
         throw new Error("votre price est text !!");
     }
 
     if (planets.length !== 0) {
-        data.id = `plt-001-${id++}`;
+        id++
+        data.id = `plt-${id}`;
         planets.push(data);
         console.log(data);
+        console.log(data.image);
+        localStorage.setItem("plants", JSON.stringify(planets));
         return {
             ok: true,
             message: "creation est validie",
@@ -228,7 +239,8 @@ export async function create_plant(data) {
     } else {
         save_donnes();
         data.id = `plt-001-${id++}`;
-        planets.push(data)
+        planets.push(data);
+        localStorage.setItem("plants", JSON.stringify(planets));
         console.log(data);
         return {
             ok: true,
@@ -262,14 +274,17 @@ export async function modifier_plant(id, data) {
             throw new Error("votre watering de planet est vide .");
         }
 
-        if (data.image.length === 0) {
-            throw new Error("votre image de planet est vide .");
-        } else {
-            const virifier = new URL(data.img);
-            if (virifier.protocol !== "http:" || virifier.protocol !== "https:") {
-                throw new Error("votre text est n'est pas lien .");
-            }
+
+        if (data.image !== null) {
+        const virifier = new URL(data.image);
+        console.log(data.image);
+
+        if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
+            data.image = "./asset/img/logo.png";
         }
+    } else {
+        data.image = "./asset/img/logo.png";
+    }
 
         if (data.quantity === null) {
             throw new Error("votre quantity de planet est vide .");
@@ -298,6 +313,7 @@ export async function modifier_plant(id, data) {
                 planets[index].quantity = data.quantity;
                 planets[index].price = data.price;
                 planets[index].image = data.image;
+                localStorage.setItem("plants", JSON.stringify(planets));
                 return {
                     ok: true,
                     message: "modifier est validie",
@@ -315,6 +331,7 @@ export async function modifier_plant(id, data) {
             planets[index].quantity = data.quantity;
             planets[index].price = data.price;
             planets[index].image = data.image;
+            localStorage.setItem("plants", JSON.stringify(planets));
             return {
                 ok: true,
                 message: "modifier est validie",
@@ -340,6 +357,7 @@ export async function suprimer_plant(id) {
                 throw new Error("cette id n'est pas trouve");
             } else {
                 planets.splice(index, 1);
+                localStorage.setItem("plants", JSON.stringify(planets));
                 return {
                     ok: true,
                     message: "suprimation est valide",
@@ -353,6 +371,7 @@ export async function suprimer_plant(id) {
                 throw new Error("cette id n'est pas trouve");
             } else {
                 planets.splice(index, 1);
+                localStorage.setItem("plants", JSON.stringify(planets));
                 return {
                     ok: true,
                     message: "suprimation est valide",
