@@ -365,8 +365,8 @@ export function modal_form() {
     soleil.value = "Plein soleil";
     soleil.textContent = "Plein soleil";
 
-    Mi_ombre.value = "Mi_ombre";
-    Mi_ombre.textContent = "Mi_ombre";
+    Mi_ombre.value = "Mi-ombre";
+    Mi_ombre.textContent = "Mi-ombre";
 
     Ombre.value = "Ombre";
     Ombre.textContent = "Ombre";

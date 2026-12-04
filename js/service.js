@@ -173,6 +173,26 @@ export async function getById(id) {
     }
 }
 
+// function affiche plant avec categorie :
+export async function getBycategorie(category) {
+    if (planets.length !== 0) {
+        return planets.find((e) => e.category === category);
+    } else {
+        try {
+            const responce = await fetch('./data/plants.json');
+            if (!responce.ok) throw new Error("erreur : on a problem de server", responce.status);
+            const data = await responce.json();
+            return data.plants.find((e) => e.category === category);
+        } catch (erreur) {
+            console.error(erreur);
+            return {
+                ok: false,
+                message: "on a problem en server, reessaye autre fois"
+            }
+        }
+    }
+}
+
 // function ajouter un planet (create) :
 export async function create_plant(data) {
     if (data.name.length === 0) {
@@ -195,15 +215,14 @@ export async function create_plant(data) {
         throw new Error("votre watering de planet est vide .");
     }
 
-    if (data.image.length !== 0) {
+    if (data.image !== null && data.image.length > 0) {
         const virifier = new URL(data.image);
-        console.log(virifier.protocol);
-
+        console.log(data.image);
         if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
-            data.image = "";
+            data.image = null;
         }
-    } else {
-        data.image = "";
+    } else if (data.image.length === 0) {
+        data.image = null;
     }
     console.log(typeof (data.quantity));
 
@@ -273,15 +292,14 @@ export async function modifier_plant(id, data) {
         }
 
 
-        if (data.image !== null) {
+        if (data.image !== null && data.image.length > 0) {
             const virifier = new URL(data.image);
             console.log(data.image);
-
             if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
-                data.image = "./asset/img/logo.png";
-            } else {
-                data.image = "./asset/img/logo.png";
+                data.image = null;
             }
+        } else if (data.image.length === 0) {
+            data.image = null;
         }
 
         if (data.quantity === null) {
