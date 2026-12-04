@@ -15,6 +15,7 @@ const input_category = document.querySelector("#category");
 const input_tri = document.querySelector("#tri")
 input_category.addEventListener("change", async (e) => {
     input_tri.value = "";
+    rechercher_plant.value = "";
     if (input_category.value !== "all") {
         data = await getBycategorie(input_category.value);
         carts(div_cart, data);
@@ -37,6 +38,7 @@ rechercher_plant.addEventListener("input", async (e) => {
 
 input_tri.addEventListener("change", async (e) => {
     console.log(input_tri.value);
+    rechercher_plant.value = "";
     const tri_data = [...data];
     switch (input_tri.value) {
         case "nom-croissant":
@@ -202,7 +204,9 @@ ajout.addEventListener("click", (e) => {
             data = await getAll();
             carts(div_cart, data);
             // cart_ajouter(div_cart, creation_status.data);
+            rechercher_plant.value = "";
         } else {
+            rechercher_plant.value = "";
             alert("creation est faible try again")
         }
 

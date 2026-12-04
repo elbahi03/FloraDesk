@@ -3,7 +3,7 @@ let id = JSON.parse(localStorage.getItem("id")) || 120;
 
 async function save_donnes() {
     try {
-        const responce = await fetch('/data/plants.JSON' );
+        const responce = await fetch('/data/plants.JSON');
         if (!responce.ok) throw new Error("on a erreur de serveur", responce.status);
         const data = await responce.json();
         console.log(data);
@@ -194,16 +194,33 @@ export async function getBycategorie(category) {
 }
 
 // function affiche les plant avec nom et nom scientific :
-export async function getByrecherche(name){
+export async function getByrecherche(name) {
+    const recherche = new Set();
     name = name.toLowerCase();
     if (planets.length !== 0) {
-        return planets.filter((e) => e.name.toLowerCase().includes(name));
+        const nom_list = planets.filter((e) => e.name.toLowerCase().includes(name));
+        const science_list = planets.filter((e) => e.scientificName.toLowerCase().includes(name));
+        nom_list.forEach(planet => {
+            recherche.add(planet)
+        });
+        science_list.forEach(planet => {
+            recherche.add(planet)
+        });
+        return recherche;
     } else {
         try {
             const responce = await fetch('./data/plants.json');
             if (!responce.ok) throw new Error("erreur : on a problem de server", responce.status);
             const data = await responce.json();
-            return data.plants.filter((e) => e.name.toLowerCase().includes(name));
+            const nom_list = data.filter((e) => e.name.toLowerCase().includes(name));
+            const science_list = data.filter((e) => e.scientificName.toLowerCase().includes(name));
+            nom_list.forEach(planet => {
+                recherche.add(planet)
+            });
+            science_list.forEach(planet => {
+                recherche.add(planet)
+            });
+            return recherche;
         } catch (erreur) {
             console.error(erreur);
             return {
