@@ -176,13 +176,34 @@ export async function getById(id) {
 // function affiche plant avec categorie :
 export async function getBycategorie(category) {
     if (planets.length !== 0) {
-        return planets.find((e) => e.category === category);
+        return planets.filter((e) => e.category === category);
     } else {
         try {
             const responce = await fetch('./data/plants.json');
             if (!responce.ok) throw new Error("erreur : on a problem de server", responce.status);
             const data = await responce.json();
-            return data.plants.find((e) => e.category === category);
+            return data.plants.filter((e) => e.category === category);
+        } catch (erreur) {
+            console.error(erreur);
+            return {
+                ok: false,
+                message: "on a problem en server, reessaye autre fois"
+            }
+        }
+    }
+}
+
+// function affiche les plant avec nom et nom scientific :
+export async function getByrecherche(name){
+    name = name.toLowerCase();
+    if (planets.length !== 0) {
+        return planets.filter((e) => e.name.toLowerCase().includes(name));
+    } else {
+        try {
+            const responce = await fetch('./data/plants.json');
+            if (!responce.ok) throw new Error("erreur : on a problem de server", responce.status);
+            const data = await responce.json();
+            return data.plants.filter((e) => e.name.toLowerCase().includes(name));
         } catch (erreur) {
             console.error(erreur);
             return {

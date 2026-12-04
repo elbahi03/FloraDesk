@@ -1,13 +1,85 @@
 import { close_btn, carts, modal_sup, modal_form, cart_ajouter } from "./ui.js";
-import { getAll, suprimer_plant, create_plant, getById, modifier_plant } from "./service.js";
+import { getAll, suprimer_plant, create_plant, getById, modifier_plant, getBycategorie, getByrecherche } from "./service.js";
 
 const div_cart = document.querySelector("#carts");
 const ajout = document.querySelector("#ajout");
-const data = await getAll();
+const rechercher_plant = document.querySelector("#rechercher_plant");
+console.log(rechercher_plant);
+
+let data = await getAll();
 carts(div_cart, data);
 const cartes = document.querySelectorAll(".cartee");
-
 close_btn();
+
+const input_category = document.querySelector("#category");
+const input_tri = document.querySelector("#tri")
+input_category.addEventListener("change", async (e) => {
+    input_tri.value = "";
+    if (input_category.value !== "all") {
+        data = await getBycategorie(input_category.value);
+        carts(div_cart, data);
+    } else {
+        data = await getAll();
+        carts(div_cart, data);
+    }
+})
+
+rechercher_plant.addEventListener("input", async (e) => {
+    console.log(e.target.value);
+        const tester = rechercher_plant.value;
+        data = await getByrecherche(tester.trim())
+        console.log(data);
+        carts(div_cart, data);
+        input_tri.value = "";
+        input_category.value = "all";
+        
+})
+
+input_tri.addEventListener("change", async (e) => {
+    console.log(input_tri.value);
+    const tri_data = [...data];
+    switch (input_tri.value) {
+        case "nom-croissant":
+            tri_data.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+            carts(div_cart, tri_data);
+            break;
+
+        case "nom-decroissant":
+            tri_data.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+            carts(div_cart, tri_data);
+            break;
+
+        case "prix-croissant":
+            tri_data.sort((a, b) => a.price - b.price);
+            carts(div_cart, tri_data);
+            break;
+            
+            case "prix-decroissant":
+                tri_data.sort((a, b) => b.price - a.price);
+            carts(div_cart, tri_data);
+            break;
+
+        case "quantité-croitssant":
+            tri_data.sort((a, b) => a.quantity - b.quantity);
+            carts(div_cart, tri_data);
+            break;
+
+        case "quantité-decroissant":
+            tri_data.sort((a, b) => b.quantity - a.quantity);
+            carts(div_cart, tri_data);
+            break;
+
+        case "":
+            carts(div_cart, data);
+            break;
+
+        default:
+
+            break;
+    }
+})
+
+
 
 ajout.addEventListener("click", (e) => {
     modal_form();
@@ -124,10 +196,12 @@ ajout.addEventListener("click", (e) => {
         if (creation_status.ok) {
             alert("creation est ruessir");
             modal_ajoute.remove();
-            cart_ajouter(div_cart, creation_status.data);
-            const cart_nouveau_array = document.querySelectorAll(".cartee")
-            console.log(cart_nouveau_array[cart_nouveau_array.length - 1]);
-            cartes.push(cart_nouveau_array[cart_nouveau_array.length - 1]);
+            // carts(div_cart, data);
+            input_tri.value = "";
+            input_category.value = "all";
+            data = await getAll();
+            carts(div_cart, data);
+            // cart_ajouter(div_cart, creation_status.data);
         } else {
             alert("creation est faible try again")
         }
@@ -251,9 +325,9 @@ div_cart.addEventListener("click", async (e) => {
                 return;
             }
             console.log(img_update);
-            
 
-            if ( img_update.length > 0  && !/^$|^https?:\/\/\S+$/i.test(img_update)) {
+
+            if (img_update.length > 0 && !/^$|^https?:\/\/\S+$/i.test(img_update)) {
                 img_update = null;
             }
 
@@ -272,12 +346,12 @@ div_cart.addEventListener("click", async (e) => {
 
             const resultat = await modifier_plant(id, data_plant);
             console.log(resultat);
-            if( resultat.ok ){
+            if (resultat.ok) {
                 console.log(cart_modifier);
                 console.log("ok");
                 modal_ajoute.remove();
                 console.log(prix);
-                
+
             } else {
                 console.log(resultat);
             }

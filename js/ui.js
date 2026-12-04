@@ -83,149 +83,172 @@ export function modal_loading(parent, src_img) {
 }
 
 // cart plant details 
-export function carts(parent, data) {    
-    for (const element of data) {
-        const carte = document.createElement("div");
+export function carts(parent, data) {
+    parent.textContent = "";
+    if (data.length !== 0) {
+        parent.className = "grid grid-cols-4 gap-2"
+        for (const element of data) {
+            const carte = document.createElement("div");
+            const img = document.createElement("img");
+            const titre = document.createElement("h2");
+            const science = document.createElement("h3");
+            const desc = document.createElement("div");
+            const tecket_1 = document.createElement("p");
+            const tecket_2 = document.createElement("p");
+            const tecket_3 = document.createElement("p");
+            const qte = document.createElement("p");
+            const span_qte = document.createElement("span");
+            const price = document.createElement("p");
+            const span_price = document.createElement("span");
+            const div_btn = document.createElement("div");
+            const btn_modifier = document.createElement("button");
+            const btn_suprimer = document.createElement("button");
+
+            carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
+            carte.dataset.id = element.id;
+            carte.classList.add("cartee")
+
+            img.src = element.image || "./asset/img/logo.png";
+            img.alt = element.name + " : " + element.scientificName;
+            img.className = "w-full h-[50%] objet-cover"
+
+            titre.textContent = element.name;
+
+            science.textContent = element.scientificName;
+
+            desc.className = " w-full flex justify-between"
+            tecket_1.textContent = element.category;
+
+            tecket_2.textContent = element.exposition;
+
+            tecket_3.textContent = element.watering;
+
+            qte.textContent = "Quantity : ";
+            span_qte.textContent = element.quantity;
+            qte.appendChild(span_qte);
+
+            price.textContent = "Prix : ";
+            span_price.textContent = `${element.price}`;
+            price.appendChild(span_price);
+            price.textContent = price.textContent + " Dh";
+
+            div_btn.className = "w-full flex justify-between gap-3"
+            btn_modifier.textContent = "modifier";
+            btn_modifier.id = "modifier"
+            btn_modifier.className = "bg-[#569C36ff] text-[#162D24ff] p-3 rounded-lg border-solid border-1 border-[#162D24ff] w-[50%]"
+            btn_suprimer.textContent = "suprimer";
+            btn_suprimer.className = "bg-[#162D24ff] text-[#569C36ff] p-3 rounded-lg border-solid border-1 border-[#569C36ff] w-[50%]"
+            btn_suprimer.id = "suprimer"
+
+            carte.appendChild(img)
+            carte.appendChild(titre)
+            carte.appendChild(science)
+            desc.appendChild(tecket_1)
+            desc.appendChild(tecket_2)
+            desc.appendChild(tecket_3)
+            carte.appendChild(desc)
+            carte.appendChild(qte)
+            carte.appendChild(price)
+            div_btn.appendChild(btn_modifier)
+            div_btn.appendChild(btn_suprimer)
+            carte.appendChild(div_btn)
+
+            parent.appendChild(carte);
+        }
+    } else {
+        parent.classList = "flex"
+        const div = document.createElement("div");
         const img = document.createElement("img");
         const titre = document.createElement("h2");
-        const science = document.createElement("h3");
-        const desc = document.createElement("div");
-        const tecket_1 = document.createElement("p");
-        const tecket_2 = document.createElement("p");
-        const tecket_3 = document.createElement("p");
-        const qte = document.createElement("p");
-        const span_qte = document.createElement("span");
-        const price = document.createElement("p");
-        const span_price = document.createElement("span");
-        const div_btn = document.createElement("div");
-        const btn_modifier = document.createElement("button");
-        const btn_suprimer = document.createElement("button");
 
-        carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
-        carte.dataset.id = element.id;
-        carte.classList.add("cartee")
+        div.className = "flex flex-col m-auto justify-center items-center"
 
-        img.src = element.image || "./asset/img/logo.png";
-        img.alt = element.name + " : " + element.scientificName;
-        img.className = "w-full h-[50%] objet-cover"
+        img.src = "./asset/img/logosad.png";
+        img.alt = "il n'a aucun plant , virifier s'il vrux plait";
+        img.className = "w-[50%] h-[50%] objet-cover"
 
-        titre.textContent = element.name;
+        titre.textContent = "il n'a aucun plant , virifier s'il veux plait";
+        titre.className = "text-[#569C36ff] font-bold text-[40px]";
 
-        science.textContent = element.scientificName;
+        div.appendChild(img);
+        div.appendChild(titre);
 
-        desc.className = " w-full flex justify-between"
-        tecket_1.textContent = element.category;
-
-        tecket_2.textContent = element.exposition;
-
-        tecket_3.textContent = element.watering;
-
-        qte.textContent = "Quantity : ";
-        span_qte.textContent = element.quantity;
-        qte.appendChild(span_qte);
-
-        price.textContent = "Prix : ";
-        span_price.textContent = `${element.price}`;
-        price.appendChild(span_price);
-        price.textContent = price.textContent + " Dh";
-
-        div_btn.className = "w-full flex justify-between gap-3"
-        btn_modifier.textContent = "modifier";
-        btn_modifier.id = "modifier"
-        btn_modifier.className = "bg-[#569C36ff] text-[#162D24ff] p-3 rounded-lg border-solid border-1 border-[#162D24ff] w-[50%]"
-        btn_suprimer.textContent = "suprimer";
-        btn_suprimer.className = "bg-[#162D24ff] text-[#569C36ff] p-3 rounded-lg border-solid border-1 border-[#569C36ff] w-[50%]"
-        btn_suprimer.id = "suprimer"
-
-        carte.appendChild(img)
-        carte.appendChild(titre)
-        carte.appendChild(science)
-        desc.appendChild(tecket_1)
-        desc.appendChild(tecket_2)
-        desc.appendChild(tecket_3)
-        carte.appendChild(desc)
-        carte.appendChild(qte)
-        carte.appendChild(price)
-        div_btn.appendChild(btn_modifier)
-        div_btn.appendChild(btn_suprimer)
-        carte.appendChild(div_btn)
-
-        parent.appendChild(carte);
+        parent.appendChild(div);
     }
 }
 
-export function cart_ajouter(parent, element){
-        console.log("img in ux : ",element.image);
+export function cart_ajouter(parent, element) {
+    console.log("img in ux : ", element.image);
 
-    
+
     const carte = document.createElement("div");
-        const img = document.createElement("img");
-        const titre = document.createElement("h2");
-        const science = document.createElement("h3");
-        const desc = document.createElement("div");
-        const tecket_1 = document.createElement("p");
-        const tecket_2 = document.createElement("p");
-        const tecket_3 = document.createElement("p");
-        const qte = document.createElement("p");
-        const span_qte = document.createElement("span");
-        const price = document.createElement("p");
-        const span_price = document.createElement("span");
-        const div_btn = document.createElement("div");
-        const btn_modifier = document.createElement("button");
-        const btn_suprimer = document.createElement("button");
+    const img = document.createElement("img");
+    const titre = document.createElement("h2");
+    const science = document.createElement("h3");
+    const desc = document.createElement("div");
+    const tecket_1 = document.createElement("p");
+    const tecket_2 = document.createElement("p");
+    const tecket_3 = document.createElement("p");
+    const qte = document.createElement("p");
+    const span_qte = document.createElement("span");
+    const price = document.createElement("p");
+    const span_price = document.createElement("span");
+    const div_btn = document.createElement("div");
+    const btn_modifier = document.createElement("button");
+    const btn_suprimer = document.createElement("button");
 
-        carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
-        carte.dataset.id = element.id;
-        carte.classList.add("cartee");
+    carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
+    carte.dataset.id = element.id;
+    carte.classList.add("cartee");
 
-        img.src = element.image || "./asset/img/logo.png";
-        console.log("img scr : ",img.src);
-        
-        img.alt = element.name + " : " + element.scientificName;
-        img.className = "w-full h-[50%] objet-cover"
+    img.src = element.image || "./asset/img/logo.png";
+    console.log("img scr : ", img.src);
 
-        titre.textContent = element.name;
+    img.alt = element.name + " : " + element.scientificName;
+    img.className = "w-full h-[50%] objet-cover"
 
-        science.textContent = element.scientificName;
+    titre.textContent = element.name;
 
-        desc.className = " w-full flex justify-between"
-        tecket_1.textContent = element.category;
+    science.textContent = element.scientificName;
 
-        tecket_2.textContent = element.exposition;
+    desc.className = " w-full flex justify-between"
+    tecket_1.textContent = element.category;
 
-        tecket_3.textContent = element.watering;
+    tecket_2.textContent = element.exposition;
 
-        qte.textContent = "Quantity : ";
-        span_qte.textContent = element.quantity;
-        qte.appendChild(span_qte);
+    tecket_3.textContent = element.watering;
 
-        price.textContent = "Prix : ";
-        span_price.textContent = `${element.price}`;
-        price.appendChild(span_price);
-        price.textContent = price.textContent + " Dh";
+    qte.textContent = "Quantity : ";
+    span_qte.textContent = element.quantity;
+    qte.appendChild(span_qte);
 
-        div_btn.className = "w-full flex justify-between gap-3"
-        btn_modifier.textContent = "modifier";
-        btn_modifier.id = "modifier"
-        btn_modifier.className = "bg-[#569C36ff] text-[#162D24ff] p-3 rounded-lg border-solid border-1 border-[#162D24ff] w-[50%]"
-        btn_suprimer.textContent = "suprimer";
-        btn_suprimer.className = "bg-[#162D24ff] text-[#569C36ff] p-3 rounded-lg border-solid border-1 border-[#569C36ff] w-[50%]"
-        btn_suprimer.id = "suprimer"
+    price.textContent = "Prix : ";
+    span_price.textContent = `${element.price}`;
+    price.appendChild(span_price);
+    price.textContent = price.textContent + " Dh";
 
-        carte.appendChild(img)
-        carte.appendChild(titre)
-        carte.appendChild(science)
-        desc.appendChild(tecket_1)
-        desc.appendChild(tecket_2)
-        desc.appendChild(tecket_3)
-        carte.appendChild(desc)
-        carte.appendChild(qte)
-        carte.appendChild(price)
-        div_btn.appendChild(btn_modifier)
-        div_btn.appendChild(btn_suprimer)
-        carte.appendChild(div_btn)
+    div_btn.className = "w-full flex justify-between gap-3"
+    btn_modifier.textContent = "modifier";
+    btn_modifier.id = "modifier"
+    btn_modifier.className = "bg-[#569C36ff] text-[#162D24ff] p-3 rounded-lg border-solid border-1 border-[#162D24ff] w-[50%]"
+    btn_suprimer.textContent = "suprimer";
+    btn_suprimer.className = "bg-[#162D24ff] text-[#569C36ff] p-3 rounded-lg border-solid border-1 border-[#569C36ff] w-[50%]"
+    btn_suprimer.id = "suprimer"
 
-        parent.append(carte);
+    carte.appendChild(img)
+    carte.appendChild(titre)
+    carte.appendChild(science)
+    desc.appendChild(tecket_1)
+    desc.appendChild(tecket_2)
+    desc.appendChild(tecket_3)
+    carte.appendChild(desc)
+    carte.appendChild(qte)
+    carte.appendChild(price)
+    div_btn.appendChild(btn_modifier)
+    div_btn.appendChild(btn_suprimer)
+    carte.appendChild(div_btn)
+
+    parent.append(carte);
 }
 
 // validation de suprimer :
@@ -349,10 +372,10 @@ export function modal_form() {
 
     fruitier.value = "Arbre fruitier";
     fruitier.textContent = "Arbre fruitier";
-    
+
     Succulente.value = "Succulente";
     Succulente.textContent = "Succulente";
-    
+
     ornementale.value = "Plante ornementale";
     ornementale.textContent = "Plante ornementale";
 
