@@ -106,7 +106,7 @@ export function carts(parent, data) {
 
             carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
             carte.dataset.id = element.id;
-            carte.classList.add("cartee")
+            carte.classList.add("cartee");
 
             img.src = element.image || "./asset/img/logo.png";
             img.alt = element.name + " : " + element.scientificName;
@@ -179,9 +179,11 @@ export function carts(parent, data) {
 
 export function cart_ajouter(parent, element) {
     console.log("img in ux : ", element.image);
+    parent.textContent = "";
+    // parent.className = "";
 
 
-    const carte = document.createElement("div");
+    // const carte = document.createElement("div");
     const img = document.createElement("img");
     const titre = document.createElement("h2");
     const science = document.createElement("h3");
@@ -197,9 +199,9 @@ export function cart_ajouter(parent, element) {
     const btn_modifier = document.createElement("button");
     const btn_suprimer = document.createElement("button");
 
-    carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
-    carte.dataset.id = element.id;
-    carte.classList.add("cartee");
+    // carte.className = "border-solid border-1 border-[#162D24ff] w-full flex flex-col justify-center items-start px-3 rounded-lg gap-2";
+    // carte.dataset.id = element.id;
+    // carte.classList.add("cartee");
 
     img.src = element.image || "./asset/img/logo.png";
     console.log("img scr : ", img.src);
@@ -235,20 +237,20 @@ export function cart_ajouter(parent, element) {
     btn_suprimer.className = "bg-[#162D24ff] text-[#569C36ff] p-3 rounded-lg border-solid border-1 border-[#569C36ff] w-[50%]"
     btn_suprimer.id = "suprimer"
 
-    carte.appendChild(img)
-    carte.appendChild(titre)
-    carte.appendChild(science)
+    parent.appendChild(img)
+    parent.appendChild(titre)
+    parent.appendChild(science)
     desc.appendChild(tecket_1)
     desc.appendChild(tecket_2)
     desc.appendChild(tecket_3)
-    carte.appendChild(desc)
-    carte.appendChild(qte)
-    carte.appendChild(price)
+    parent.appendChild(desc)
+    parent.appendChild(qte)
+    parent.appendChild(price)
     div_btn.appendChild(btn_modifier)
     div_btn.appendChild(btn_suprimer)
-    carte.appendChild(div_btn)
+    parent.appendChild(div_btn)
 
-    parent.append(carte);
+    // parent.append(carte);
 }
 
 // validation de suprimer :

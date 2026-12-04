@@ -347,13 +347,12 @@ div_cart.addEventListener("click", async (e) => {
             const resultat = await modifier_plant(id, data_plant);
             console.log(resultat);
             if (resultat.ok) {
+                cart_ajouter(cart_modifier, data_plant);
                 console.log(cart_modifier);
                 console.log("ok");
                 modal_ajoute.remove();
-                console.log(prix);
-
             } else {
-                console.log(resultat);
+                alert(resultat.ok);
             }
 
         })
