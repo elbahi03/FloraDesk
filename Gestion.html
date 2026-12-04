@@ -88,22 +88,22 @@
             </svg>
         </button>
     </header>
-    <main class=" flex flex-col ml-64 p-5">
-        <div class="flex justify-between mb-[30px] pb-[15px] border-b border-[#162D24ff] my-4">
-            <h1 class="text-[#569C36ff] font-bold text-[40px]">Météo :</h1>
-            <button id="ajout" class="bg-[#162D24ff] px-4 text-[#F5F5DC] rounded-lg h-15 w-[13%] font-bold">Ajouter un
+    <main class="flex flex-col sm:ml-64 p-4 pt-20 sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-[30px] pb-[15px] border-b border-[#162D24ff] my-4">
+            <h1 class="text-[#569C36ff] font-bold text-[26px] md:text-[40px]">Gestion de stock :</h1>
+            <button id="ajout" class="bg-[#162D24ff] px-4 text-[#F5F5DC] rounded-lg h-12 w-full sm:w-auto sm:px-6 font-bold">Ajouter un
                 plant</button>
         </div>
         <section>
-            <div class="flex justify-between border-b border-[#569C36ff] mb-4">
+            <div class="flex flex-col gap-3 lg:flex-row lg:justify-between border-b border-[#569C36ff] mb-4">
                 <div>
                     <h2>Les plants :</h2>
                 </div>
-                <div class="flex pb-4">
-                    <div class="flex">
-                        <input type="text" id="rechercher_plant" placeholder="ecrire nom de plant" class="w-full border-[#569C36ff] rounded-lg text-[#162D24ff] p-2">
-                        <div class="flex">
-                            <select id="category" name="category">
+                <div class="flex w-full lg:w-auto pb-4">
+                    <div class="flex flex-col sm:flex-row gap-2 w-full">
+                        <input type="text" id="rechercher_plant" placeholder="ecrire nom de plant" class="w-full sm:flex-1 border-[#569C36ff] rounded-lg text-[#162D24ff] p-2">
+                        <div class="flex gap-2">
+                            <select id="category" name="category" class="flex-1">
                                 <option value="all">tout category</option>
                                 <option value="Aromatique">Aromatique</option>
                                 <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -111,7 +111,7 @@
                                 <option value="Succulente">Succulente</option>
                                 <option value="Plante ornementale">Plante ornementale</option>
                             </select>
-                            <select id="tri" name="tri">
+                            <select id="tri" name="tri" class="flex-1">
                                 <option value="">votre Tri</option>
                                 <option value="nom-croissant">nom (A - Z)</option>
                                 <option value="nom-decroissant">nom (Z - A)</option>
@@ -124,7 +124,7 @@
                     </div>
                 </div>
             </div>
-            <div id="carts" class="grid grid-cols-4 gap-2">
+            <div id="carts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
             </div>
         </section>
     </main>

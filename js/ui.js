@@ -69,7 +69,7 @@ export function modal_loading(parent, src_img) {
     const p = document.createElement("p");
 
 
-    modal.className = "m-auto w-[50%] h-[50%] bg-withe flex flex-col items-center justify-center";
+    modal.className = "m-auto w-[90%] md:w-[50%] h-[50%] bg-withe flex flex-col items-center justify-center";
     img.src = src_img;
     img.alt = "logo sad";
     img.className = "w-[50%] h-[50%]"
@@ -86,7 +86,7 @@ export function modal_loading(parent, src_img) {
 export function carts(parent, data) {
     parent.textContent = "";
     if (data.length !== 0) {
-        parent.className = "grid grid-cols-4 gap-2"
+        parent.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"
         for (const element of data) {
             const carte = document.createElement("div");
             const img = document.createElement("img");
@@ -261,11 +261,11 @@ export function modal_sup() {
     const btn_annuler = document.createElement("button");
     const btn_suprimer = document.createElement("button");
 
-    modal.className = "m-auto p-5 w-[40%] h-[30%] bg-[#F5F5DC] flex flex-col items-center justify-center border-solid border-1 border-[#162D24ff] rounded-lg gap-5";
+    modal.className = "m-auto p-5 w-[90%] md:w-[40%] min-h-[30%] bg-[#F5F5DC] flex flex-col items-center justify-center border-solid border-1 border-[#162D24ff] rounded-lg gap-5";
     modal.id = "modal_sup"
 
     p.textContent = "Tu es sûr ?"
-    p.classList = "text-[#569C36ff] font-bold text-[40px]"
+    p.classList = "text-[#569C36ff] font-bold text-[26px] md:text-[40px]"
 
     div_btn.className = "w-full flex justify-between gap-3"
     btn_annuler.textContent = "annuler";
@@ -321,13 +321,13 @@ export function modal_form() {
     const btn = document.createElement("button");
     const annuler_btn = document.createElement("button");
 
-    modal.className = "m-auto p-5 w-[50%] h-[%50] bg-[#F5F5DC] flex flex-col items-start justify-center border-solid border-1 border-[#162D24ff] rounded-lg gap-5";
+    modal.className = "m-auto p-5 w-[90%] md:w-[70%] lg:w-[60%] xl:w-[55%] max-h-[90vh] overflow-y-auto overflow-x-hidden bg-[#F5F5DC] flex flex-col items-start justify-center border-solid border-1 border-[#162D24ff] rounded-lg gap-5";
     modal.id = "modal_id";
 
     titre.textContent = "Info de votre plant :";
     titre.className = "text-[#162D24ff] font-bold text-[30px]";
 
-    form.className = "flex flex-col justify-center items-start gap-3";
+    form.className = "flex flex-col justify-center items-start gap-3 w-full lg:w-auto";
     form.id = "form_ajouter_plant"
 
     label_nom.textContent = "Nom :";
@@ -335,7 +335,7 @@ export function modal_form() {
 
     input_nom.type = "text";
     input_nom.id = "name";
-    input_nom.className = "w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
+    input_nom.className = "w-full md:w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
     input_nom.placeholder = "Ecrire votre nom de plant";
 
     label_sciecne.textContent = "Nom scientific :";
@@ -343,10 +343,10 @@ export function modal_form() {
 
     input_sciecne.type = "text";
     input_sciecne.id = "sciecne";
-    input_sciecne.className = "w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
+    input_sciecne.className = "w-full md:w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
     input_sciecne.placeholder = "Ecrire votre nom scientific de plant";
 
-    div_flex.className = "flex justify-between gap-5";
+    div_flex.className = "flex flex-col lg:flex-row lg:flex-wrap justify-between gap-3 lg:gap-5";
 
     label_category.textContent = "category :";
     label_category.for = "category_form";
@@ -417,17 +417,19 @@ export function modal_form() {
     select_watering.appendChild(Modéré)
     select_watering.appendChild(Fréquent)
 
-    div_nbr.className = "flex justify-between gap-10";
+    div_nbr.className = "flex flex-col sm:flex-row justify-between gap-3 sm:gap-10";
 
     const div_qte = document.createElement("div");
     const div_price = document.createElement("div");
+    div_qte.className = "w-full";
+    div_price.className = "w-full";
 
     label_quantity.textContent = "quantity : ";
     label_quantity.for = "qte";
 
     input_quantity.type = "number";
     input_quantity.id = "qte";
-    input_quantity.className = "w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
+    input_quantity.className = "w-full md:w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
     input_quantity.placeholder = "Ecrire Nbr quantity de plant";
 
     label_price.textContent = "Prix : ";
@@ -436,7 +438,7 @@ export function modal_form() {
     input_price.type = "number";
     input_price.step = "0.5";
     input_price.id = "Prix";
-    input_price.className = "w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
+    input_price.className = "w-full md:w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
     input_price.placeholder = "Ecrire Nbr quantity de plant";
 
     label_image.textContent = "lien img : ";
@@ -444,7 +446,7 @@ export function modal_form() {
 
     input_img.type = "text";
     input_img.id = "img_plant";
-    input_img.className = "w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
+    input_img.className = "w-full md:w-[50%] border-[#569C36ff] rounded-lg text-[#162D24ff] p-2";
     input_img.placeholder = "Entrer lien img de plant";
 
 
