@@ -3,7 +3,7 @@ let id = JSON.parse(localStorage.getItem("id")) || 120;
 
 async function save_donnes() {
     try {
-        const responce = await fetch('./data/plants.json');
+        const responce = await fetch('/data/plants.json' );
         if (!responce.ok) throw new Error("on a erreur de serveur", responce.status);
         const data = await responce.json();
         console.log(data);
