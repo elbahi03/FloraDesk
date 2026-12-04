@@ -17,7 +17,7 @@ critique.textContent = await nbr_critique();
 nbrr_critique.textContent = await nbr_critique();
 
 if (await nbr_critique() === 0 ){
-    attention.style.display = none ;
+    attention.style.display = "none" ;
 }
 
 const lasts = await last()
