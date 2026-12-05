@@ -85,7 +85,7 @@ export function modal_loading(parent, src_img) {
 // cart plant details 
 export function carts(parent, data) {
     parent.textContent = "";
-    if (data.length !== 0) {
+    if (data.length !== 0 && data.size !== 0) {
         parent.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"
         for (const element of data) {
             const carte = document.createElement("div");
