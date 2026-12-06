@@ -259,7 +259,7 @@ export async function create_plant(data) {
         if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
             data.image = null;
         }
-    } else if (data.image.length === 0) {
+    } else {
         data.image = null;
     }
     console.log(typeof (data.quantity));
@@ -336,7 +336,7 @@ export async function modifier_plant(id, data) {
             if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
                 data.image = null;
             }
-        } else if (data.image.length === 0) {
+        } else {
             data.image = null;
         }
 

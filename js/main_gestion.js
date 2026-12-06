@@ -27,13 +27,13 @@ input_category.addEventListener("change", async (e) => {
 
 rechercher_plant.addEventListener("input", async (e) => {
     console.log(e.target.value);
-        const tester = rechercher_plant.value;
-        data = await getByrecherche(tester.trim())
-        console.log(data);
-        carts(div_cart, data);
-        input_tri.value = "";
-        input_category.value = "all";
-        
+    const tester = rechercher_plant.value;
+    data = await getByrecherche(tester.trim())
+    console.log(data);
+    carts(div_cart, data);
+    input_tri.value = "";
+    input_category.value = "all";
+
 })
 
 input_tri.addEventListener("change", async (e) => {
@@ -55,9 +55,9 @@ input_tri.addEventListener("change", async (e) => {
             tri_data.sort((a, b) => a.price - b.price);
             carts(div_cart, tri_data);
             break;
-            
-            case "prix-decroissant":
-                tri_data.sort((a, b) => b.price - a.price);
+
+        case "prix-decroissant":
+            tri_data.sort((a, b) => b.price - a.price);
             carts(div_cart, tri_data);
             break;
 
@@ -107,7 +107,7 @@ ajout.addEventListener("click", (e) => {
         const nom_watering = document.querySelector("#watering_form").value;
         const qte_form = document.querySelector("#qte").value;
         const Prix_form = document.querySelector("#Prix").value;
-        const img_plant_form = document.querySelector("#img_plant").value.trim();
+        let img_plant_form = document.querySelector("#img_plant").value.trim();
         const p_erreur = document.createElement("p");
         p_erreur.classList = "text-red font-bold text-[20px]";
 
@@ -172,7 +172,7 @@ ajout.addEventListener("click", (e) => {
         }
 
         if (!/^$|^https?:\/\/\S+$/i.test(img_plant_form)) {
-            img_plant_form = "";
+            img_plant_form = null;
         }
 
         console.log(typeof (img_plant_form));
@@ -251,6 +251,7 @@ div_cart.addEventListener("click", async (e) => {
         qte_form.value = data_old.quantity;
         Prix_form.value = data_old.price;
         img_plant_form.value = data_old.image;
+        const img_lien = data_old.image;
 
         annulilation.addEventListener("click", (e) => {
             e.preventDefault();
@@ -329,10 +330,11 @@ div_cart.addEventListener("click", async (e) => {
                 return;
             }
             console.log(img_update);
+            console.log(img_lien);
+            
 
-
-            if (img_update.length > 0 && !/^$|^https?:\/\/\S+$/i.test(img_update)) {
-                img_update = null;
+            if (!/^$|^https?:\/\/\S+$/i.test(img_update)) {
+                img_update = img_lien;
             }
 
 
@@ -356,7 +358,8 @@ div_cart.addEventListener("click", async (e) => {
                 console.log("ok");
                 modal_ajoute.remove();
             } else {
-                alert(resultat.ok);
+                alert("on a problem", resultat);
+                modal_ajoute.remove();
             }
 
         })
