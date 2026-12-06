@@ -29,41 +29,41 @@ if (planets.length === 0) {
 
 // function de Total de références :
 export async function reference_total() {
-    const filtre = new Set()
+    // const filtre = new Set()
     if (planets.length !== 0) {
 
 
-        planets.forEach(planet => {
-            filtre.add(planet.category)
-        });
-        console.log(filtre)
-        //const filtre = planets.reduce((count, planet) =>{
-        //     if(!count.include(planet.category)){
-        //         count.push(planet.category)
-        //     }
-        //     return count ;
-        // },[])
-        return filtre.size;
+        // planets.forEach(planet => {
+        //     filtre.add(planet.category)
+        // });
+        // console.log(filtre)
+        const filtre = planets.reduce((count, planet) =>{
+            if(!count.includes(planet.category)){
+                count.push(planet.category)
+            }
+            return count ;
+        },[])
+        return filtre.length;
     } else {
         const response = await fetch('./data/plants.json');
         const data = await response.json();
-        data.plants.forEach(planet => {
-            filtre.add(planet.category)
-        });
-        console.log(filtre);
+        // data.plants.forEach(planet => {
+        //     filtre.add(planet.category)
+        // });
+        // console.log(filtre);
 
-        return filtre.size;
-        // const data_planets =  data.plants.reduce((count, planet) =>{
-        //     if(!count.includes(planet.category)){
-        //         count.push(planet.category)
-        //     }
-        //     console.log(count);
+        // return filtre.size;
+        const data_planets =  data.plants.reduce((count, planet) =>{
+            if(!count.includes(planet.category)){
+                count.push(planet.category)
+            }
+            console.log(count);
 
-        //     return count ;
-        // },[])
-        // console.log(data_planets.length);
+            return count ;
+        },[])
+        console.log(data_planets.length);
 
-        // return data_planets.length ;
+        return data_planets.length ;
     }
 }
 // reduce : 
