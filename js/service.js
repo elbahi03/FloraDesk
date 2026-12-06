@@ -6,7 +6,6 @@ async function save_donnes() {
         const responce = await fetch('/data/plants.JSON');
         if (!responce.ok) throw new Error("on a erreur de serveur", responce.status);
         const data = await responce.json();
-        console.log(data);
 
         let data_data = data.plants
         if (data_data.length <= 0) throw new Error("data en serveur est vide");
@@ -36,7 +35,6 @@ export async function reference_total() {
         // planets.forEach(planet => {
         //     filtre.add(planet.category)
         // });
-        // console.log(filtre)
         const filtre = planets.reduce((count, planet) =>{
             if(!count.includes(planet.category)){
                 count.push(planet.category)
@@ -50,18 +48,14 @@ export async function reference_total() {
         // data.plants.forEach(planet => {
         //     filtre.add(planet.category)
         // });
-        // console.log(filtre);
 
         // return filtre.size;
         const data_planets =  data.plants.reduce((count, planet) =>{
             if(!count.includes(planet.category)){
                 count.push(planet.category)
             }
-            console.log(count);
-
             return count ;
         },[])
-        console.log(data_planets.length);
 
         return data_planets.length ;
     }
@@ -255,14 +249,12 @@ export async function create_plant(data) {
 
     if (data.image !== null && data.image.length > 0) {
         const virifier = new URL(data.image);
-        console.log(data.image);
         if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
             data.image = null;
         }
     } else {
         data.image = null;
     }
-    console.log(typeof (data.quantity));
 
     if (data.quantity === null) {
         throw new Error("votre quantity de planet est vide .");
@@ -283,8 +275,6 @@ export async function create_plant(data) {
         localStorage.setItem("id", JSON.stringify(id));
         data.id = `plt-${id}`;
         planets.push(data);
-        console.log(data);
-        console.log(data.image);
         localStorage.setItem("plants", JSON.stringify(planets));
         return {
             ok: true,
@@ -296,7 +286,6 @@ export async function create_plant(data) {
         data.id = `plt-001-${id++}`;
         planets.push(data);
         localStorage.setItem("plants", JSON.stringify(planets));
-        console.log(data);
         return {
             ok: true,
             message: "creation est validie",
@@ -332,7 +321,6 @@ export async function modifier_plant(id, data) {
 
         if (data.image !== null && data.image.length > 0) {
             const virifier = new URL(data.image);
-            console.log(data.image);
             if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
                 data.image = null;
             }

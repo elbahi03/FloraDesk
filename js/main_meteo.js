@@ -14,7 +14,6 @@ close_btn();
 const img_src = "./asset/img/logosad.png"
 
 const meteo_data = await chercherMeteo("asfi");
-console.log("meteo_data", meteo_data);
 
 
 nom_ville.textContent = meteo_data.ville;
@@ -32,13 +31,11 @@ search.addEventListener("keydown", async (e) => {
             return
         } else {
             const meteo_search = await chercherMeteo(ville_search);
-            console.log(meteo_search);
             if (meteo_search.ville === 'ville Introvable') {
                 modal_loading(body, img_src);
                 search.value = "";
                 setTimeout(() => {
                     const dialog = document.querySelector("dialog");
-                    console.log(dialog);
                     dialog.remove();
                 }, 4000);
             } else {

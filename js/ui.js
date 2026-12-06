@@ -42,7 +42,6 @@ export function last_cart(parent, theLast) {
 // function de consiel UI meteo :
 export function meteo(parent, func, meteo) {
     const data = func(meteo)
-    console.log("ui", data);
     parent.textContent = ""
     const li_tem = document.createElement("p");
     const li_vent = document.createElement("p");
@@ -178,7 +177,6 @@ export function carts(parent, data) {
 }
 
 export function cart_ajouter(parent, element) {
-    console.log("img in ux : ", element.image);
     parent.textContent = "";
     // parent.className = "";
 
@@ -204,7 +202,6 @@ export function cart_ajouter(parent, element) {
     // carte.classList.add("cartee");
 
     img.src = element.image || "./asset/img/logo.png";
-    console.log("img scr : ", img.src);
 
     img.alt = element.name + " : " + element.scientificName;
     img.className = "w-full h-[50%] objet-cover"

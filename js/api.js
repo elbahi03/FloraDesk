@@ -4,7 +4,6 @@ export async function chercherMeteo(pay) {
         const data = await response.json()
         if (!data.results || data.results.length <= 0) throw new Error("ville Introvable")
         const ville = data.results[0]
-    console.log(ville);
     
         const cordonnes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ville.latitude}&longitude=${ville.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&hourly=temperature_2m,precipitation_probability&timezone=auto`)
         const donnes = await cordonnes.json();        
@@ -17,29 +16,20 @@ export async function chercherMeteo(pay) {
         }
     }
     catch (error) {
-        console.log(error.message)
         return {
-            ville : "ville Introvable"
+            ville : "ville Introvable",
         }
     }
 }
 
-// test :
-const dataa = await chercherMeteo("BIR JDID");
-console.log(dataa);
+// ** test :
+// const dataa = await chercherMeteo("BIR JDID");
+// console.log(dataa);
 
 // function de consiel : 
 export function consiel(data){
-    console.log(data);
     
     const consiel = {};
-
-    // temperature :
-    console.log(data.temperature);
-    console.log(data.temperature >= 11 && data.temperature <= 17);
-    console.log(data.temperature >= 18 && data.temperature <= 25);
-    
-    
     
     if(data.temperature < 0 ){
         consiel.temperature = "Gel : Protéger immédiatement les plantes sensibles avec des voiles d'hivernage.";
@@ -57,9 +47,7 @@ export function consiel(data){
         consiel.temperature = "Forte chaleur : Augmenter la surveillance de l'arrosage et installer de l'ombrage si nécessaire.";
     }else if( data.temperature >= 35 ){
         consiel.temperature = "Chaleur extrême : Augmenter la surveillance de l'arrosage et installer de l'ombrage si nécessaire.";
-    }
-    console.log("problem :", consiel.temperature);
-    
+    }    
 
     // Vitesse du vent :
     if( data.vent >= 0 && data.vent <= 10.99 ){
@@ -77,7 +65,6 @@ export function consiel(data){
     }
 
     // les precipitations :
-    console.log(data.precipitation);
     
     if( data.precipitation === 0 ){
         consiel.precipitation = "Aucune pluie : Vérifier les besoins en arrosage des plantes.";
@@ -95,8 +82,6 @@ export function consiel(data){
         consiel.precipitation = "Pluie intense : Protéger les cultures contre les inondations et les excès d'eau.";
     }
 
-    console.log("hada fi conseil func :",consiel.precipitation);
-    console.log("api :",consiel );
     
     return consiel;
 
