@@ -35,12 +35,12 @@ export async function reference_total() {
         // planets.forEach(planet => {
         //     filtre.add(planet.category)
         // });
-        const filtre = planets.reduce((count, planet) =>{
-            if(!count.includes(planet.category)){
+        const filtre = planets.reduce((count, planet) => {
+            if (!count.includes(planet.category)) {
                 count.push(planet.category)
             }
-            return count ;
-        },[])
+            return count;
+        }, [])
         return filtre.length;
     } else {
         const response = await fetch('./data/plants.json');
@@ -50,14 +50,14 @@ export async function reference_total() {
         // });
 
         // return filtre.size;
-        const data_planets =  data.plants.reduce((count, planet) =>{
-            if(!count.includes(planet.category)){
+        const data_planets = data.plants.reduce((count, planet) => {
+            if (!count.includes(planet.category)) {
                 count.push(planet.category)
             }
-            return count ;
-        },[])
+            return count;
+        }, [])
 
-        return data_planets.length ;
+        return data_planets.length;
     }
 }
 // reduce : 
@@ -227,70 +227,80 @@ export async function getByrecherche(name) {
 
 // function ajouter un planet (create) :
 export async function create_plant(data) {
-    if (data.name.length === 0) {
-        throw new Error("votre nom de planet est vide .");
-    }
+    try {
+        if (data.name.length === 0) {
+            throw new Error("votre nom de planet est vide .");
+        }
 
-    if (data.scientificName.length === 0) {
-        throw new Error("votre scientificName de planet est vide .");
-    }
+        if (data.scientificName.length === 0) {
+            throw new Error("votre scientificName de planet est vide .");
+        }
 
-    if (data.category.length === 0) {
-        throw new Error("votre category de planet est vide .");
-    }
+        if (data.category.length === 0) {
+            throw new Error("votre category de planet est vide .");
+        }
 
-    if (data.exposition.length === 0) {
-        throw new Error("votre exposition de planet est vide .");
-    }
+        if (data.exposition.length === 0) {
+            throw new Error("votre exposition de planet est vide .");
+        }
 
-    if (data.watering.length === 0) {
-        throw new Error("votre watering de planet est vide .");
-    }
+        if (data.watering.length === 0) {
+            throw new Error("votre watering de planet est vide .");
+        }
 
-    if (data.image !== null && data.image.length > 0) {
-        const virifier = new URL(data.image);
-        if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
+        if (data.image !== null && data.image.length > 0) {
+            const virifier = new URL(data.image);
+            if (virifier.protocol !== "http:" && virifier.protocol !== "https:") {
+                data.image = null;
+            }
+        } else {
             data.image = null;
         }
-    } else {
-        data.image = null;
-    }
 
-    if (data.quantity === null) {
-        throw new Error("votre quantity de planet est vide .");
-    } else if (data.quantity < 0) {
-        throw new Error("votre quantity est negative !!");
-    } else if (typeof (data.quantity) !== 'number') {
-        throw new Error("votre quantity est text !!");
-    }
+        if (data.quantity === null) {
+            throw new Error("votre quantity de planet est vide .");
+        } else if (data.quantity < 0) {
+            throw new Error("votre quantity est negative !!");
+        } else if (typeof (data.quantity) !== 'number') {
+            throw new Error("votre quantity est text !!");
+        }
 
-    if (data.price < 0) {
-        throw new Error("votre price est negative !!");
-    } else if (typeof (data.quantity) !== 'number') {
-        throw new Error("votre price est text !!");
-    }
+        if (data.price < 0) {
+            throw new Error("votre price est negative !!");
+        } else if (typeof (data.quantity) !== 'number') {
+            throw new Error("votre price est text !!");
+        }
 
-    if (planets.length !== 0) {
-        id++
-        localStorage.setItem("id", JSON.stringify(id));
-        data.id = `plt-${id}`;
-        planets.push(data);
-        localStorage.setItem("plants", JSON.stringify(planets));
+        if (planets.length !== 0) {
+            id++
+            localStorage.setItem("id", JSON.stringify(id));
+            data.id = `plt-${id}`;
+            planets.push(data);
+            localStorage.setItem("plants", JSON.stringify(planets));
+            return {
+                ok: true,
+                message: "creation est validie",
+                data: data
+            }
+        } else {
+            save_donnes();
+            data.id = `plt-001-${id++}`;
+            planets.push(data);
+            localStorage.setItem("plants", JSON.stringify(planets));
+            return {
+                ok: true,
+                message: "creation est validie",
+                data: data
+            }
+        }
+    } catch (erreur) {
+        console.error("on a erreur");
         return {
-            ok: true,
-            message: "creation est validie",
+            ok: false,
+            message: erreur,
             data: data
         }
-    } else {
-        save_donnes();
-        data.id = `plt-001-${id++}`;
-        planets.push(data);
-        localStorage.setItem("plants", JSON.stringify(planets));
-        return {
-            ok: true,
-            message: "creation est validie",
-            data: data
-        }
+
     }
 }
 
