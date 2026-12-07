@@ -34,7 +34,6 @@ rechercher_plant.addEventListener("input", async (e) => {
 })
 
 input_tri.addEventListener("change", async (e) => {
-    rechercher_plant.value = "";
     const tri_data = [...data];
     switch (input_tri.value) {
         case "nom-croissant":
